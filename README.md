@@ -4,7 +4,7 @@ Recognize a single handwritten Urdu digit from a sketch or image. A PyTorch conv
 
 ## Train in Colab
 
-Run the training notebook with a Colab GPU. It shows the input images, split sizes, CNN losses and development-fold results, and the ANFIS training curve.
+Run the [training notebook](notebooks/01_training.ipynb) with a Colab GPU. The [executed Tesla T4 notebook](notebooks/01_training_output.ipynb) shows the input images, split sizes, CNN losses and development-fold results, and the ANFIS training curve.
 
 From an authenticated Colab CLI checkout, start a GPU runtime and send this project's source and notebook to it.
 
