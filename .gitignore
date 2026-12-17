@@ -1,0 +1,14 @@
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+
+# Datasets: download_data.py fetches them. Never upload them:
+# the UHaT licence does not allow redistributing the data.
+data/
+
+# Drawings saved by the demo's human step (personal, made on each PC)
+my_test_set/
+
+# Old Drive package for Colab (the notebook now clones this repository)
+colab_demo.zip

@@ -1,0 +1,52 @@
+Gate training data (out-of-fold, dev set): 14206 predictions, 710 CNN mistakes
+CNN accuracy, Urdu TEST set: 0.9634 (92 errors / 2514)  [Kaggle part 0.9800, UHaT part 0.9505]
+
+Accuracy on accepted TEST samples at different % sent to a human:
+% to human |       ANFIS gate | Fixed threshold  |         MLP gate
+        0% |           96.34% |           96.34% |           96.34%
+        1% |           96.95% |           96.75% |           96.91%
+        2% |           97.36% |           97.08% |           97.16%
+        5% |           97.91% |           97.78% |           97.78%
+       10% |           98.50% |           98.59% |           98.50%
+       20% |           99.10% |           99.01% |           99.15%
+
+Area under the accuracy-vs-rejection curve, 0-50% (higher = better):
+  ANFIS gate                          0.98876
+  Fixed threshold (1 - top-1 prob)    0.98959
+  MLP gate                            0.98856
+
+'Ask if top-1 < 0.8': sends 7.2% to a human, accuracy on accepted 98.16%
+
+Operating points (threshold chosen on dev data for 99.0% accuracy):
+            gate | % Urdu digits to human | accuracy on accepted | non-digits stopped
+      ANFIS gate |                  11.1% |               98.66% |              99.7%
+ Fixed threshold |                  18.1% |               99.03% |              99.9%
+        MLP gate |                  17.9% |               98.89% |              99.7%
+Non-digits stopped by the CNN's 'not a digit' class alone: 96.2%
+  ANFIS system on generated non-digits (1000): 99.0% stopped
+  ANFIS system on letter non-digits (2587): 99.9% stopped
+ANFIS demo threshold: ask a human if P(wrong) >= 0.068
+
+Top fuzzy rules (most used on the gate-training data):
+  IF margin is HIGH AND entropy is LOW AND ink is MEDIUM AND stability is HIGH
+     THEN P(wrong) = 0.01 -> likely right -> accept   [covers 41.9% of samples, real CNN error rate there 0.8%]
+  IF margin is HIGH AND entropy is LOW AND ink is LOW AND stability is HIGH
+     THEN P(wrong) = 0.02 -> likely right -> accept   [covers 33.8% of samples, real CNN error rate there 1.9%]
+  IF margin is HIGH AND entropy is LOW AND ink is MEDIUM AND stability is MEDIUM
+     THEN P(wrong) = 0.05 -> likely right -> accept   [covers 5.8% of samples, real CNN error rate there 5.3%]
+  IF margin is HIGH AND entropy is LOW AND ink is LOW AND stability is MEDIUM
+     THEN P(wrong) = 0.06 -> likely right -> accept   [covers 4.1% of samples, real CNN error rate there 5.7%]
+  IF margin is HIGH AND entropy is LOW AND ink is HIGH AND stability is HIGH
+     THEN P(wrong) = 0.01 -> likely right -> accept   [covers 3.8% of samples, real CNN error rate there 0.8%]
+  IF margin is MEDIUM AND entropy is LOW AND ink is MEDIUM AND stability is MEDIUM
+     THEN P(wrong) = 0.24 -> likely WRONG -> ask a human   [covers 1.1% of samples, real CNN error rate there 24.3%]
+
+Riskiest rules (among rules covering at least 0.5% of samples):
+  IF margin is LOW AND entropy is MEDIUM AND ink is MEDIUM AND stability is MEDIUM
+     THEN P(wrong) = 0.45 -> likely WRONG -> ask a human   [covers 0.7% of samples, real CNN error rate there 45.3%]
+  IF margin is MEDIUM AND entropy is MEDIUM AND ink is LOW AND stability is MEDIUM
+     THEN P(wrong) = 0.30 -> likely WRONG -> ask a human   [covers 0.6% of samples, real CNN error rate there 30.1%]
+  IF margin is MEDIUM AND entropy is MEDIUM AND ink is MEDIUM AND stability is MEDIUM
+     THEN P(wrong) = 0.25 -> likely WRONG -> ask a human   [covers 1.0% of samples, real CNN error rate there 25.2%]
+  IF margin is MEDIUM AND entropy is LOW AND ink is LOW AND stability is MEDIUM
+     THEN P(wrong) = 0.25 -> likely WRONG -> ask a human   [covers 0.7% of samples, real CNN error rate there 25.0%]

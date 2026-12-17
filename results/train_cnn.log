@@ -1,0 +1,62 @@
+Preprocessing all images (only the first time) ...
+  Kaggle Urdu digits ...
+  UHaT Urdu digits and letters ...
+  generated 'not a digit' drawings ...
+  HODA Persian digits (takes a couple of minutes) ...
+  'digit + extra strokes' drawings ...
+  removed 45 dev images that become the dot but are not 0
+  removed 5 pre-training images that become the dot but are not 0
+Device: cpu.  Dev images: 16661
+Stage 1: re-using cnn_pretrained.pt
+
+Stage 2: cross-fitting fold 1/4
+  [fold 1] epoch 1/6  loss 0.6238  train acc 0.8149  (71s)
+  [fold 1] epoch 2/6  loss 0.3653  train acc 0.8918  (143s)
+  [fold 1] epoch 3/6  loss 0.3161  train acc 0.9065  (207s)
+  [fold 1] epoch 4/6  loss 0.2900  train acc 0.9142  (277s)
+  [fold 1] epoch 5/6  loss 0.2555  train acc 0.9250  (343s)
+  [fold 1] epoch 6/6  loss 0.2434  train acc 0.9310  (437s)
+  accuracy on held-out fold 1: 0.9566
+
+Stage 2: cross-fitting fold 2/4
+  [fold 2] epoch 1/6  loss 0.6383  train acc 0.8109  (71s)
+  [fold 2] epoch 2/6  loss 0.3945  train acc 0.8811  (125s)
+  [fold 2] epoch 3/6  loss 0.3153  train acc 0.9056  (195s)
+  [fold 2] epoch 4/6  loss 0.2840  train acc 0.9177  (251s)
+  [fold 2] epoch 5/6  loss 0.2675  train acc 0.9231  (329s)
+  [fold 2] epoch 6/6  loss 0.2504  train acc 0.9266  (393s)
+  accuracy on held-out fold 2: 0.9548
+
+Stage 2: cross-fitting fold 3/4
+  [fold 3] epoch 1/6  loss 0.6373  train acc 0.8109  (57s)
+  [fold 3] epoch 2/6  loss 0.3769  train acc 0.8910  (119s)
+  [fold 3] epoch 3/6  loss 0.3177  train acc 0.9064  (181s)
+  [fold 3] epoch 4/6  loss 0.2768  train acc 0.9193  (258s)
+  [fold 3] epoch 5/6  loss 0.2538  train acc 0.9271  (337s)
+  [fold 3] epoch 6/6  loss 0.2528  train acc 0.9274  (414s)
+  accuracy on held-out fold 3: 0.9498
+
+Stage 2: cross-fitting fold 4/4
+  [fold 4] epoch 1/6  loss 0.6503  train acc 0.8090  (74s)
+  [fold 4] epoch 2/6  loss 0.3659  train acc 0.8944  (137s)
+  [fold 4] epoch 3/6  loss 0.3318  train acc 0.9017  (202s)
+  [fold 4] epoch 4/6  loss 0.2880  train acc 0.9158  (255s)
+  [fold 4] epoch 5/6  loss 0.2622  train acc 0.9217  (319s)
+  [fold 4] epoch 6/6  loss 0.2483  train acc 0.9288  (376s)
+  accuracy on held-out fold 4: 0.9572
+
+Stage 2: final CNN (all 4 folds)
+  [final] epoch 1/6  loss 0.6052  train acc 0.8206  (85s)
+  [final] epoch 2/6  loss 0.3574  train acc 0.8933  (165s)
+  [final] epoch 3/6  loss 0.3135  train acc 0.9075  (246s)
+  [final] epoch 4/6  loss 0.2670  train acc 0.9239  (321s)
+  [final] epoch 5/6  loss 0.2461  train acc 0.9296  (404s)
+  [final] epoch 6/6  loss 0.2410  train acc 0.9324  (484s)
+
+Out-of-fold accuracy on dev digits: 0.9572 (469 mistakes)
+Kaggle Urdu test set: 0.9791 (23 errors / 1100); original (non-augmented) images only: 0.9900
+UHaT Urdu test set (other writers): 0.9533 (66 errors / 1414)
+HODA Persian test set (digits 1-9): 0.9632
+Not-a-digit test (generated, 1000 images): CNN says 'not a digit' for 89.6%
+Not-a-digit test (letter, 2587 images): CNN says 'not a digit' for 98.3%
+Not-a-digit test (digit+strokes, 1000 images): CNN says 'not a digit' for 98.0%
