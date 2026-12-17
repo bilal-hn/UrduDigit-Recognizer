@@ -17,6 +17,19 @@ The CLI saves `notebooks/01_training_output.ipynb` in this checkout. The noteboo
 
 To run in browser Colab, put an authenticated checkout at `/content/UrduDigit-Recognizer`, open `notebooks/01_training.ipynb`, and select a GPU runtime.
 
+## Evaluate a completed run
+
+The [evaluation notebook](notebooks/02_evaluation.ipynb) uses the saved CNN and ANFIS checkpoints and the training run's review cutoff. It reports held-out digit accuracy, a confusion matrix, and the breakdown of automatic predictions, direct rejections, and human referrals. See the [executed evaluation notebook](notebooks/02_evaluation_output.ipynb) for the results.
+
+With the checkpoints and training manifest in `runs/training`, use a Colab GPU session to reproduce the run.
+
+```bash
+colab new -s urdu-digit-eval --gpu T4
+python scripts/run_colab_evaluation.py urdu-digit-eval
+```
+
+The command saves the notebook output locally and downloads a machine-readable report to `runs/evaluation/report.json`.
+
 ## Run the demo
 
 Put `cnn.pt`, `anfis.pt`, and `gate_config.json` from the same training run in `runs/training`.
