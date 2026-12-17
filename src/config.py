@@ -4,6 +4,7 @@ config.py - one place for all paths and settings.
 All paths are relative to the project folder, so the same code runs on
 Windows (your laptop) and on Google Colab without changes.
 """
+import os
 from pathlib import Path
 
 import torch
@@ -13,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent      # the project folder
 DATA_DIR = ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
 DATASET_DIR = RAW_DIR / "kaggle_urdu" / "urdu_digits_dataset_v3"
-MODELS_DIR = ROOT / "models"        # trained weights are saved here
+MODELS_DIR = Path(os.environ.get("URDU_DIGIT_RUN_DIR", ROOT / "runs" / "training"))
 RESULTS_DIR = ROOT / "results"      # graphs + text results are saved here
 
 for _d in (DATA_DIR, MODELS_DIR, RESULTS_DIR):

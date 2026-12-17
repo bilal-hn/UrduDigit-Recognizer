@@ -173,14 +173,23 @@ def make_composite(digit, other, rng):
     return preprocess(canvas)
 
 
-def make_composites(digits, labels, n, seed):
+def make_composites(digits, labels, n, seed, *, folds=None):
     """n composites from an array of preprocessed digits. Returns
     (images, index of the digit each composite was built from) - the index
-    lets data.py keep a composite in the same fold as its digit."""
+    lets data.py keep a composite in the same fold as its digit. When folds
+    are supplied, a second digit must come from the same fold as the first."""
     rng = np.random.default_rng(seed)
     # ۰ (a small dot) is never used: next to big strokes it is removed as a
     # speck, leaving a bare Λ or triangle - and a bare Λ is the digit ۸!
     not_zero = np.where(labels != 0)[0]
     src = rng.choice(not_zero, n)
-    images = [make_composite(digits[i], digits[rng.choice(not_zero)], rng) for i in src]
+    if folds is None:
+        candidates = None
+    else:
+        digit_folds = folds[not_zero]
+        candidates = {fold: not_zero[digit_folds == fold] for fold in np.unique(digit_folds)}
+    images = []
+    for i in src:
+        pool = not_zero if candidates is None else candidates[folds[i]]
+        images.append(make_composite(digits[i], digits[rng.choice(pool)], rng))
     return np.stack(images), src

@@ -1,1 +1,0 @@
-OLD CNN (before 'digit + strokes' training) on 1000 'digit + strokes' test images: says 'not a digit' for 65.3%

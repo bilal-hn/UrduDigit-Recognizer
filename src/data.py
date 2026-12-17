@@ -42,7 +42,6 @@ import glob
 
 import numpy as np
 from PIL import Image
-from scipy import ndimage as ndi
 
 from config import DATASET_DIR, RAW_DIR, SEED
 from hoda import read_cdb
@@ -127,23 +126,19 @@ def load_hoda(filename):
     return images, labels[keep]
 
 
-def load_dataset():
+def load_dataset(*, include_test=True):
     """Returns a dict of sets; each set has x (N,64,64), y (N,), fold (N,), names (N,)."""
     rng = np.random.default_rng(SEED)
     print("  Kaggle Urdu digits ...")
     kx, ky, kfold, knames = load_kaggle()
     print("  UHaT Urdu digits and letters ...")
     ux, uy = load_uhat_digits("train")
-    utx, uty = load_uhat_digits("test")
     lx = load_uhat_letters("train")
-    ltx = load_uhat_letters("test")
     print("  generated 'not a digit' drawings ...")
     neg_dev = make_negatives(N_NEG_DEV, seed=1000)
-    neg_test = make_negatives(N_NEG_TEST, seed=1001)
     neg_pre = make_negatives(N_NEG_PRETRAIN, seed=1002)
     print("  HODA Persian digits (takes a couple of minutes) ...")
     hx, hy = load_hoda("Train 60000.cdb")
-    htx, hty = load_hoda("Test 20000.cdb")
 
     def make(x, y, fold=None, names=None):
         n = len(y)
@@ -160,10 +155,9 @@ def load_dataset():
     ufold = random_folds(len(uy))
     print("  'digit + extra strokes' drawings ...")
     dx, dy = np.concatenate([kx[dev], ux]), np.concatenate([ky[dev], uy])
-    comp_dev, src = make_composites(dx, dy, N_COMP_DEV, seed=1003)
-    comp_fold = np.concatenate([kfold[dev], ufold])[src]          # fold of the source digit
-    comp_test, _ = make_composites(np.concatenate([kx[~dev], utx]),
-                                   np.concatenate([ky[~dev], uty]), N_COMP_TEST, seed=1004)
+    source_folds = np.concatenate([kfold[dev], ufold])
+    comp_dev, src = make_composites(dx, dy, N_COMP_DEV, seed=1003, folds=source_folds)
+    comp_fold = source_folds[src]
     parts = [  # (images, labels, folds, names) of everything in the dev set
         (kx[dev], ky[dev], kfold[dev], knames[dev]),
         (ux, uy, ufold, ["uhat"] * len(uy)),
@@ -179,14 +173,23 @@ def load_dataset():
         print(f"  removed {bad.sum()} {name} images that become the dot but are not 0")
         for key in s:
             s[key] = s[key][~bad]
-    return {
-        "dev": dev_set,
+    data = {"dev": dev_set, "pretrain": pretrain}
+    if not include_test:
+        return data
+
+    utx, uty = load_uhat_digits("test")
+    ltx = load_uhat_letters("test")
+    htx, hty = load_hoda("Test 20000.cdb")
+    neg_test = make_negatives(N_NEG_TEST, seed=1001)
+    comp_test, _ = make_composites(np.concatenate([kx[~dev], utx]),
+                                   np.concatenate([ky[~dev], uty]), N_COMP_TEST, seed=1004)
+    data.update({
         "test": make(kx[~dev], ky[~dev], names=knames[~dev]),          # Kaggle Urdu test
         "test_uhat": make(utx, uty),                                   # UHaT Urdu test
         "test_neg": make(np.concatenate([neg_test, ltx, comp_test]),    # not-a-digit test
                          not_digit(N_NEG_TEST + len(ltx) + N_COMP_TEST),
                          names=["generated"] * N_NEG_TEST + ["letter"] * len(ltx)
                          + ["digit+strokes"] * N_COMP_TEST),
-        "pretrain": pretrain,
         "hoda_test": make(htx, hty),
-    }
+    })
+    return data

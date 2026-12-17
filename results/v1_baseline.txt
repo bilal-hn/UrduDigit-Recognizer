@@ -1,4 +1,0 @@
-Version 1 (Kaggle data only, 10 classes, no stroke normalisation)
-CNN test accuracy (Kaggle Urdu test set): 98.09% (21 errors / 1100)
-v1 model on 1000 non-digit drawings: 72.9% wrongly ACCEPTED as a digit (only 27.1% sent to a human); median CNN confidence 87.4%
-v1 CNN on UHaT Urdu test set (1414 digits, other writers): 55.16%
