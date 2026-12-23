@@ -8,47 +8,55 @@ Recognize a single handwritten Urdu digit from a sketch or image. A PyTorch conv
 
 [Watch the full walkthrough (MP4)](docs/demo.mp4?raw=true)
 
-## Explore the data in Colab
+## Run the notebooks
 
-Open [the data inspection notebook](notebooks/03_data_inspection.ipynb) to view Kaggle originals and stored variants, training-time augmentation, UHaT handwriting, HODA Persian digits, and generated non-digits. Save a copy in Google Drive to keep cell outputs and add your own experiments. Do not publish a copy containing UHaT sample outputs.
+Open a notebook in your browser and choose a runtime for the task.
 
-From the CLI, start a CPU Colab session and run the notebook. The CLI writes results to `03_data_inspection_output.ipynb`, which you can open in Euporie:
+| Notebook | Open in Colab | Runtime |
+| --- | --- | --- |
+| [Explore the data](notebooks/03_data_inspection.ipynb) | [Data inspection](https://colab.research.google.com/github/bilal-hn/UrduDigit-Recognizer/blob/main/notebooks/03_data_inspection.ipynb) | CPU |
+| [Train the CNN and ANFIS gate](notebooks/01_training.ipynb) | [Training](https://colab.research.google.com/github/bilal-hn/UrduDigit-Recognizer/blob/main/notebooks/01_training.ipynb) | GPU |
+| [Evaluate a trained run](notebooks/02_evaluation.ipynb) | [Evaluation](https://colab.research.google.com/github/bilal-hn/UrduDigit-Recognizer/blob/main/notebooks/02_evaluation.ipynb) | GPU |
+
+For training or evaluation, select a GPU under **Runtime → Change runtime type**. The notebooks import the project’s Python code. On a fresh Colab runtime, run this in a new code cell above the notebook’s setup cell to make the source available.
+
+```python
+!git clone https://github.com/bilal-hn/UrduDigit-Recognizer.git /content/UrduDigit-Recognizer
+```
+
+Then run the notebook cells in order. Save a copy in Google Drive if you want to keep edits or cell outputs. Download any checkpoints or reports you want to keep before the runtime resets.
+
+### Explore the data
+
+The notebook shows Kaggle originals and stored variants, training-time augmentation, UHaT handwriting, HODA Persian digits, and generated non-digits. Keep notebook outputs that contain UHaT sample images private.
+
+### Train a model
+
+The [executed Tesla T4 notebook](notebooks/01_training_output.ipynb) shows the input images, split sizes, CNN losses and development-fold results, and the ANFIS training curve. The training notebook saves checkpoints, epoch histories, and a run manifest in `/content/UrduDigit-Recognizer/runs/training` on Colab. Use an empty run directory for a fresh start, or set `RESUME = True` in the setup cell to resume from saved CNN phases on the same data and device.
+
+### Evaluate a completed run
+
+Place `cnn.pt`, `anfis.pt`, `gate_config.json`, and `training_manifest.json` from the same run in `/content/UrduDigit-Recognizer/runs/training` before running the evaluation notebook. If training ran in the same Colab runtime, the files are already there. Evaluation saves its report to `runs/evaluation/report.json` in the project folder. See the [executed evaluation notebook](notebooks/02_evaluation_output.ipynb) for held-out accuracy, the confusion matrix, and the breakdown of automatic predictions, direct rejections, and human referrals.
+
+<details>
+<summary>Optional Colab CLI workflow</summary>
+
+From an authenticated local checkout with the Colab CLI configured, run the pair of commands for the notebook you want. For evaluation, place the four training artifacts listed above in the local `runs/training` folder first.
 
 ```bash
 colab new -s urdu-data
 python scripts/run_colab_data_inspection.py urdu-data
-euporie notebook notebooks/03_data_inspection_output.ipynb
-```
 
-To add experiments, edit the source notebook with `euporie notebook notebooks/03_data_inspection.ipynb`, save it, and rerun the script. It executes the whole source notebook in order and refreshes the output copy. Running a cell directly in Euporie uses your local Python kernel instead. Stop the session when finished with `colab stop -s urdu-data`.
-
-## Train in Colab
-
-Run the [training notebook](notebooks/01_training.ipynb) with a Colab GPU. The [executed Tesla T4 notebook](notebooks/01_training_output.ipynb) shows the input images, split sizes, CNN losses and development-fold results, and the ANFIS training curve.
-
-From an authenticated Colab CLI checkout, start a GPU runtime and send this project's source and notebook to it.
-
-```bash
 colab new -s urdu-digit --gpu T4
 python scripts/run_colab_training.py urdu-digit
-```
 
-The CLI saves `notebooks/01_training_output.ipynb` in this checkout. The notebook writes model checkpoints, epoch histories, and a run manifest to `/content/UrduDigit-Recognizer/runs/training` in Colab. A new run starts from random CNN weights. Use an empty run directory for a fresh run, or set `RESUME = True` in the setup cell to resume from saved CNN phases on the same data and device.
-
-To run in browser Colab, put an authenticated checkout at `/content/UrduDigit-Recognizer`, open `notebooks/01_training.ipynb`, and select a GPU runtime.
-
-## Evaluate a completed run
-
-The [evaluation notebook](notebooks/02_evaluation.ipynb) uses the saved CNN and ANFIS checkpoints and the training run's review cutoff. It reports held-out digit accuracy, a confusion matrix, and the breakdown of automatic predictions, direct rejections, and human referrals. See the [executed evaluation notebook](notebooks/02_evaluation_output.ipynb) for the results.
-
-With the checkpoints and training manifest in `runs/training`, use a Colab GPU session to reproduce the run.
-
-```bash
 colab new -s urdu-digit-eval --gpu T4
 python scripts/run_colab_evaluation.py urdu-digit-eval
 ```
 
-The command saves the notebook output locally and downloads a machine-readable report to `runs/evaluation/report.json`.
+The scripts save executed notebooks in `notebooks/` and download the evaluation report to `runs/evaluation/report.json`. Open the `.ipynb` output in any notebook viewer, such as JupyterLab, VS Code, or Euporie. Stop the CLI session when finished with `colab stop -s <session-name>`.
+
+</details>
 
 ## Run Urdu Digit Studio
 

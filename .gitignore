@@ -20,3 +20,10 @@ web/dist/
 
 # Local data inspection output includes UHaT sample images
 notebooks/03_data_inspection_output.ipynb
+
+# Local planning and agent configuration
+.planning/
+.agents/
+.codex/
+AGENTS.md
+SKILL.md
