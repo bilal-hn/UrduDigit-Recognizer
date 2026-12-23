@@ -3,9 +3,7 @@ REM ---------------------------------------------------------------
 REM  One-time setup: creates the virtual environment (.venv) and
 REM  installs the packages (about 1 GB download, 5-10 minutes).
 REM  Uses uv if you have it, otherwise normal Python + pip.
-REM  It does NOT download the datasets: the trained models are
-REM  already in the models folder. train_all.bat downloads the data
-REM  only if you want to retrain.
+REM  Download or train the model artifacts as described in the README.
 REM ---------------------------------------------------------------
 cd /d "%~dp0"
 
@@ -14,7 +12,7 @@ if %errorlevel%==0 (
     echo Using uv...
     uv venv .venv --python 3.11 || goto :error
     uv pip install --python .venv\Scripts\python.exe torch torchvision --index-url https://download.pytorch.org/whl/cpu || goto :error
-    uv pip install --python .venv\Scripts\python.exe numpy pillow matplotlib scikit-learn scikit-image scipy gradio || goto :error
+    uv pip install --python .venv\Scripts\python.exe -r requirements.txt || goto :error
 ) else (
     echo uv not found, using Python + pip...
     where python >nul 2>nul || (
@@ -25,7 +23,7 @@ if %errorlevel%==0 (
     python -m venv .venv || goto :error
     .venv\Scripts\python.exe -m pip install --upgrade pip
     .venv\Scripts\python.exe -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu || goto :error
-    .venv\Scripts\python.exe -m pip install numpy pillow matplotlib scikit-learn scikit-image scipy gradio || goto :error
+    .venv\Scripts\python.exe -m pip install -r requirements.txt || goto :error
 )
 echo.
 echo Setup finished. Next: double-click run_demo.bat

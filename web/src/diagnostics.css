@@ -1,0 +1,561 @@
+.diagnostics-section {
+  display: grid;
+  gap: 1rem;
+  min-inline-size: 0;
+  color: var(--ink, #132f28);
+}
+
+.diagnostics-section .diagnostics-section {
+  margin-block-start: 0.75rem;
+}
+
+.diagnostics-heading h2,
+.diagnostics-card h3,
+.diagnostics-card h4 {
+  margin: 0;
+  color: var(--ink, #132f28);
+  line-height: 1.2;
+}
+
+.diagnostics-heading h2 {
+  font-size: clamp(1.65rem, 4vw, 2.35rem);
+  letter-spacing: -0.04em;
+}
+
+.diagnostics-heading p,
+.diagnostics-caption {
+  margin: 0.4rem 0 0;
+  color: var(--muted, #53675d);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.diagnostics-section > .diagnostics-caption {
+  margin: 0;
+}
+
+.diagnostics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.diagnostics-card {
+  min-inline-size: 0;
+  padding: clamp(1rem, 2.3vw, 1.5rem);
+  border: 1px solid var(--line, #dde6db);
+  border-radius: 1rem;
+  background: var(--paper, #fff);
+}
+
+.diagnostics-card h3 {
+  font-size: clamp(1.15rem, 2.5vw, 1.35rem);
+  letter-spacing: -0.025em;
+}
+
+.diagnostics-card h4 {
+  font-size: 0.95rem;
+}
+
+.diagnostics-empty {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border: 1px dashed var(--line, #dde6db);
+  border-radius: 0.65rem;
+  color: var(--muted, #53675d);
+  background: #f8faf7;
+  font-size: 0.875rem;
+}
+
+.diagnostics-card .diagnostics-empty {
+  margin-top: 1rem;
+}
+
+.diagnostics-inline-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.25rem;
+  margin: 0.75rem 0;
+  font-size: 0.875rem;
+}
+
+.diagnostics-inline-values > div {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.diagnostics-inline-values dd,
+.diagnostics-inline-values dt,
+.diagnostics-rule-degrees dd,
+.diagnostics-rule-degrees dt,
+.diagnostics-outcomes dd,
+.diagnostics-outcomes dt {
+  margin: 0;
+}
+
+.diagnostics-inline-values dt,
+.diagnostics-rule-degrees dt {
+  color: var(--muted, #53675d);
+  font-size: 0.75rem;
+}
+
+.diagnostics-inline-values dd,
+.diagnostics-rule-degrees dd,
+.diagnostics-outcomes dd {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.diagnostics-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-block: 0.9rem 0.55rem;
+}
+
+.diagnostics-toggle button,
+.diagnostics-rule-button {
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--line, #dde6db);
+  border-radius: 0.45rem;
+  color: var(--ink, #132f28);
+  background: var(--paper, #fff);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.diagnostics-toggle button:hover,
+.diagnostics-rule-button:hover {
+  border-color: var(--forest, #174c3b);
+}
+
+.diagnostics-toggle button[aria-pressed='true'],
+.diagnostics-rule-button[aria-pressed='true'] {
+  border-color: var(--forest, #174c3b);
+  color: #fff;
+  background: var(--forest, #174c3b);
+}
+
+.diagnostics-plot {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  overflow: visible;
+}
+
+.diagnostics-plot text {
+  fill: var(--muted, #53675d);
+  font-family: inherit;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.diagnostics-plot .diagnostics-axis-title {
+  fill: var(--ink, #132f28);
+  font-weight: 650;
+}
+
+.diagnostics-gridline {
+  stroke: var(--line, #dde6db);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.diagnostics-marker {
+  stroke: var(--ink, #132f28);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.diagnostics-swatch {
+  display: inline-block;
+  inline-size: 0.9rem;
+  margin-inline-end: 0.4rem;
+  border-top: 2px solid currentColor;
+  vertical-align: 0.2em;
+}
+
+.diagnostics-table {
+  inline-size: 100%;
+  margin-block-start: 0.7rem;
+  border-collapse: collapse;
+  font-size: 0.81rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.diagnostics-table th,
+.diagnostics-table td {
+  padding: 0.55rem 0.5rem;
+  border-bottom: 1px solid var(--line, #dde6db);
+  line-height: 1.35;
+  text-align: end;
+}
+
+.diagnostics-table tr > :first-child {
+  padding-inline-start: 0;
+  text-align: start;
+}
+
+.diagnostics-table tr > :last-child {
+  padding-inline-end: 0;
+}
+
+.diagnostics-table td {
+  white-space: nowrap;
+}
+
+.diagnostics-table tbody th {
+  font-weight: 600;
+}
+
+.diagnostics-table thead th {
+  color: var(--muted, #53675d);
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.diagnostics-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.diagnostics-scroll {
+  max-inline-size: 100%;
+  overflow: auto;
+}
+
+.diagnostics-strongest {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0.9rem 0;
+}
+
+.diagnostics-rule-summary,
+.diagnostics-rule-detail {
+  padding: 0.9rem;
+  border: 1px solid var(--line, #dde6db);
+  border-radius: 0.65rem;
+  background: #f7faf6;
+}
+
+.diagnostics-rule-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.3rem 0.6rem;
+}
+
+.diagnostics-rule-line span {
+  color: var(--forest, #174c3b);
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+
+.diagnostics-rule-summary p,
+.diagnostics-rule-detail p {
+  margin: 0.5rem 0;
+  color: var(--muted, #53675d);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.diagnostics-rule-summary dl,
+.diagnostics-rule-totals {
+  margin-block-end: 0;
+}
+
+.diagnostics-rule-detail {
+  margin: 0.9rem 0 0.65rem;
+}
+
+.diagnostics-rule-degrees {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem 0.75rem;
+  margin: 0.75rem 0 0;
+  font-size: 0.8rem;
+}
+
+.diagnostics-rule-degrees dd {
+  margin-block-start: 0.25rem;
+}
+
+.diagnostics-rule-scroll {
+  max-block-size: 29rem;
+  border: 1px solid var(--line, #dde6db);
+  border-radius: 0.65rem;
+}
+
+.diagnostics-rules-table {
+  min-inline-size: 40rem;
+  margin: 0;
+}
+
+.diagnostics-rules-table thead th {
+  position: sticky;
+  z-index: 1;
+  inset-block-start: 0;
+  background: var(--paper, #fff);
+}
+
+.diagnostics-rules-table tr > :first-child {
+  padding-inline-start: 0.65rem;
+  white-space: nowrap;
+}
+
+.diagnostics-rules-table tr > :last-child {
+  padding-inline-end: 0.65rem;
+}
+
+.diagnostics-rules-table tr > :nth-child(2) {
+  min-inline-size: 14rem;
+  text-align: start;
+  white-space: normal;
+}
+
+.diagnostics-rules-table thead button {
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.diagnostics-rules-table thead button:hover {
+  text-decoration: underline;
+}
+
+.diagnostics-rules-table tbody tr[data-selected] {
+  background: var(--mint, #e9f4eb);
+}
+
+.diagnostics-select {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.9rem 0;
+  color: var(--muted, #53675d);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.diagnostics-select select {
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--line, #dde6db);
+  border-radius: 0.45rem;
+  color: var(--ink, #132f28);
+  background: var(--paper, #fff);
+  font: inherit;
+}
+
+.diagnostics-training-plots > div {
+  min-inline-size: 0;
+}
+
+.diagnostics-training-plots h4 {
+  margin-block-end: 0.25rem;
+}
+
+.diagnostics-details {
+  margin-block-start: 0.6rem;
+  color: var(--muted, #53675d);
+  font-size: 0.85rem;
+}
+
+.diagnostics-details summary {
+  color: var(--forest, #174c3b);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.diagnostics-parameter-total {
+  margin: 0.65rem 0;
+  color: var(--muted, #53675d);
+  font-size: 0.9rem;
+}
+
+.diagnostics-parameter-total strong {
+  color: var(--forest, #174c3b);
+  font-size: 1.65rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+}
+
+.diagnostics-bars {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.diagnostics-bar-row {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, max-content) 1fr 4.7rem;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted, #53675d);
+  font-size: 0.8rem;
+}
+
+.diagnostics-bar-row strong {
+  color: var(--ink, #132f28);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.diagnostics-bar-track,
+.diagnostics-outcome-track {
+  display: flex;
+  block-size: 0.48rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--mint, #e9f4eb);
+}
+
+.diagnostics-bar-track span {
+  background: #65a48a;
+}
+
+.diagnostics-architecture td:nth-child(2) {
+  white-space: normal;
+}
+
+.diagnostics-outcome-track {
+  block-size: 0.7rem;
+  margin: 0.9rem 0;
+}
+
+.diagnostics-outcomes {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.diagnostics-outcomes > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 0.65rem;
+}
+
+.diagnostics-outcomes dt span {
+  display: inline-block;
+  inline-size: 0.55rem;
+  block-size: 0.55rem;
+  margin-inline-end: 0.4rem;
+  border-radius: 50%;
+}
+
+.diagnostics-outcomes small {
+  color: var(--muted, #53675d);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.diagnostics-matrix {
+  inline-size: 100%;
+  min-inline-size: 42rem;
+  margin-block-start: 0.7rem;
+  border-spacing: 0.2rem;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.diagnostics-matrix th,
+.diagnostics-matrix td {
+  padding: 0.35rem 0.3rem;
+}
+
+.diagnostics-matrix th {
+  color: var(--muted, #53675d);
+}
+
+.diagnostics-matrix td {
+  min-inline-size: 2rem;
+  border-radius: 0.28rem;
+}
+
+.diagnostics-negatives {
+  min-inline-size: 27rem;
+}
+
+.diagnostics-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin: 0.65rem 0 0.15rem;
+  color: var(--muted, #53675d);
+  font-size: 0.75rem;
+}
+
+.diagnostics-budget {
+  display: grid;
+  gap: 0.3rem;
+  margin-block-start: 0.5rem;
+  color: var(--muted, #53675d);
+  font-size: 0.8rem;
+}
+
+.diagnostics-budget span {
+  display: flex;
+  justify-content: space-between;
+}
+
+.diagnostics-budget strong {
+  color: var(--ink, #132f28);
+}
+
+.diagnostics-budget input {
+  inline-size: 100%;
+  margin: 0;
+  accent-color: var(--forest, #174c3b);
+}
+
+.diagnostics-budget-values {
+  margin-block-end: 0;
+}
+
+.diagnostics-section :is(button, select, summary, [tabindex], input):focus-visible {
+  outline: 2px solid var(--forest, #174c3b);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .diagnostics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .diagnostics-strongest {
+    grid-template-columns: 1fr;
+  }
+
+  .diagnostics-rule-degrees {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .diagnostics-plot text {
+    font-size: 16px;
+  }
+
+  .diagnostics-table th,
+  .diagnostics-table td {
+    padding-inline: 0.25rem;
+  }
+
+  .diagnostics-bar-row {
+    grid-template-columns: minmax(5rem, max-content) 1fr 3.9rem;
+  }
+}

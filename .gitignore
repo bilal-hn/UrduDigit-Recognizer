@@ -13,3 +13,10 @@ my_test_set/
 
 # Old Drive package for Colab (the notebook now clones this repository)
 colab_demo.zip
+
+# React dependencies and build output
+web/node_modules/
+web/dist/
+
+# Local data inspection output includes UHaT sample images
+notebooks/03_data_inspection_output.ipynb

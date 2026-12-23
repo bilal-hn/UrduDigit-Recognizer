@@ -1,0 +1,10 @@
+# Progress
+
+- 2026-12-20 — Inspected Git status, repository guidance, the previous completed initiative, Gradio, ANFIS/CNN code and the training and evaluation JSON schemas. Confirmed local checkpoint filenames and report presence. This was source and artifact inspection. No model inference, builds or browser checks were run.
+- 2026-12-20 — Recorded the proposed five-phase implementation and GPT routing. Plan-only gate is active. Application implementation is pending.
+- Resume — Read this initiative's three files, compare the worktree with the recorded baseline, and start Phase 1 once implementation is requested.
+
+- 2026-12-23 — Implemented the FastAPI service and shared inference and feedback. The saved evaluation report matched the loaded artifacts. ASGI verification found exact scores, risk and decision parity on 39 images. Checked all outcomes, cutoff equality, blank and invalid input, duplicate feedback, missing checkpoints and mismatched or malformed optional metrics. Direct Gradio prediction and correction callbacks passed.
+- 2026-12-23 — Built the React recognizer, membership charts, rules explorer and performance dashboard. Checked 1,212 curve points against PyTorch (maximum absolute difference 1.37e-7), live rule-score reconstruction, confusion-matrix dimensions and matching evaluation counts.
+- 2026-12-23 — GPT-6.2 Sol handled the backend and diagnostics work. GPT-6.3 Astra reviewed the implementation and performed independent Playwright QA. Fixed blank scans after preprocessing, optional metrics validation, duplicate React architecture keys, the Windows launcher artifact path and mobile canvas overflow.
+- 2026-12-23 — Final production build, Python byte-compilation and Git whitespace checks passed. Chromium verified desktop mouse and keyboard, mobile touch emulation, widths 320–1280 px, all verdicts and feedback, all curve controls and 81 rules, training phase selection, held-out metrics and missing-artifact UI recovery. The final mobile pass reported no browser errors or failed requests. Browser evidence was kept under /tmp (urdu-qa-final-touch.png and urdu-qa-320.png). Windows batch files received source review only.

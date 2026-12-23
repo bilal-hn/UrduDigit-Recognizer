@@ -7,3 +7,7 @@ scikit-learn
 scikit-image
 scipy
 gradio
+fastapi
+uvicorn
+python-multipart
+filelock

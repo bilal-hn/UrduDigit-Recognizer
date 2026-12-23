@@ -7,10 +7,13 @@ if not exist .venv\Scripts\python.exe (
     pause
     exit /b 1
 )
-if not exist models\anfis.pt (
-    echo The models are not trained yet. Run train_all.bat first.
-    pause
-    exit /b 1
+if not defined URDU_DIGIT_RUN_DIR set "URDU_DIGIT_RUN_DIR=%CD%\runs\training"
+for %%F in (cnn.pt anfis.pt gate_config.json) do (
+    if not exist "%URDU_DIGIT_RUN_DIR%\%%F" (
+        echo Missing %%F in "%URDU_DIGIT_RUN_DIR%". See the README for the training artifacts.
+        pause
+        exit /b 1
+    )
 )
 .venv\Scripts\python.exe src\app.py
 pause
